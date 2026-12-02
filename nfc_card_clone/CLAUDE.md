@@ -30,6 +30,8 @@ caveats; keep those caveats intact in any edits.
   **Transport-agnostic** — it only reads `/etc/nfc/libnfc.conf`, so it works unchanged for UART or I2C.
 - `docs/01_hardware.md` — wiring for both UART and I2C (each with a Mermaid pin diagram).
 - `docs/02_card_types.md` — SAK → card type → next step.
+- `docs/adr/` — Architecture Decision Records (hardware, toolchain, transport, clone method).
+  When a design choice here is made or reversed, add/update an ADR rather than only editing prose.
 
 Two transports are supported. **UART (HSU)** is the lighter path: the distro `libnfc` package ships
 the UART driver, no rebuild. **I2C** needs a libnfc source rebuild (distro package omits the I2C/SPI
