@@ -29,6 +29,32 @@ PN532 を **3.3V 給電**にすると TXD が 3.3V 振幅になり、Pi の RX(G
  RXD  ──────────── pin8  GPIO14 (TXD)
 ```
 
+結線図（矢印の向きが TX↔RX のクロスを表す）:
+
+```mermaid
+graph LR
+  subgraph PN532["PN532（HSU / UART モード）"]
+    V[VCC]
+    G[GND]
+    T[TXD]
+    R[RXD]
+  end
+  subgraph PI["Raspberry Pi Zero WH"]
+    P1["pin1 · 3V3"]
+    P6["pin6 · GND"]
+    P10["pin10 · GPIO15 / RXD"]
+    P8["pin8 · GPIO14 / TXD"]
+  end
+  V ===|"3.3V"| P1
+  G ===|"GND"| P6
+  T -->|"TX → RX"| P10
+  P8 -->|"TX → RX"| R
+  classDef pwr fill:#ffe5e5,stroke:#c00;
+  classDef gnd fill:#eee,stroke:#333;
+  class V,P1 pwr;
+  class G,P6 gnd;
+```
+
 ## 3. Pi 側の UART を空ける
 
 `scripts/setup.sh` が以下を自動で行う:
