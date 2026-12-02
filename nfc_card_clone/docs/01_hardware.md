@@ -80,27 +80,77 @@ ls -l /dev/serial0      # → ttyAMA0 へのシンボリックリンクである
 
 ---
 
-## 代替: I2C で繋ぐ場合（上級）
+## 別方式: I2C で繋ぐ場合
 
-I2C は配線が SDA/SCL の2本で済むが、**Raspbian/Debian の libnfc パッケージは I2C/SPI ドライバ無効で
-ビルドされていることが多く**、その場合は libnfc をソースから
-`--with-drivers=pn532_i2c,pn532_uart,pn532_spi` 付きで再ビルドする必要がある。
+配線が SDA/SCL の2本で済むのが利点。UART とどちらを使ってもよいが、I2C には2つの前提がある。
 
-配線（I2C）:
+1. **libnfc の再ビルドが必要**: Raspbian/Debian の `libnfc-bin` は I2C/SPI ドライバ無効でビルド
+   されているため、`nfc-list` 等を I2C で使うには libnfc をソースから
+   `--with-drivers=pn532_i2c,pn532_uart,pn532_spi` 付きで再ビルドする（`scripts/setup_i2c.sh` が自動化）。
+2. **クロックストレッチの癖**: Pi の HW I2C はクロックストレッチに弱く、PN532 はこれを使う。
+   バス速度を 100kHz 以下に落として回避する（`setup_i2c.sh` が `i2c_arm_baudrate=100000` を設定）。
+   重い処理（Step 2 の mfoc）で不安定なら速度をさらに下げるか、ソフト I2C（後述）か UART を使う。
 
-| PN532 | Pi Zero | 機能 |
+### 1. DIP スイッチを I2C に
+
+2連 DIP を **I2C** の位置へ（基板シルクに従う。代表例: I2C=`1,0`）。
+
+### 2. 配線（I2C）
+
+I2C はバスなので TX/RX のようなクロスはなく、SDA↔SDA / SCL↔SCL でまっすぐ繋ぐ。
+
+| PN532 ピン | Pi Zero 物理ピン | 機能 |
 | --- | --- | --- |
-| VCC | pin1 | 3.3V |
-| GND | pin6 | GND |
-| SDA | pin3 | GPIO2 / SDA1 |
-| SCL | pin5 | GPIO3 / SCL1 |
+| VCC | 1 番 | 3.3V |
+| GND | 6 番 | GND |
+| SDA | 3 番 | GPIO2 / SDA1 |
+| SCL | 5 番 | GPIO3 / SCL1 |
 
-`/etc/nfc/libnfc.conf`:
+```mermaid
+graph LR
+  subgraph PN532["PN532（I2C モード）"]
+    V[VCC]
+    G[GND]
+    SDA[SDA]
+    SCL[SCL]
+  end
+  subgraph PI["Raspberry Pi Zero WH"]
+    P1["pin1 · 3V3"]
+    P6["pin6 · GND"]
+    P3["pin3 · GPIO2 / SDA1"]
+    P5["pin5 · GPIO3 / SCL1"]
+  end
+  V ===|"3.3V"| P1
+  G ===|"GND"| P6
+  SDA ---|"SDA"| P3
+  SCL ---|"SCL"| P5
+  classDef pwr fill:#ffe5e5,stroke:#c00;
+  classDef gnd fill:#eee,stroke:#333;
+  class V,P1 pwr;
+  class G,P6 gnd;
+```
+
+### 3. セットアップ ＆ 確認
+
+```sh
+./scripts/setup_i2c.sh     # 依存導入 + libnfc 再ビルド + I2C 有効化 + libnfc.conf
+sudo reboot
+i2cdetect -y 1             # 0x24 が見えれば配線OK（PN532 の I2C アドレス）
+./scripts/identify.sh      # 以降は UART と共通（libnfc.conf を見るだけ）
+```
+
+`/etc/nfc/libnfc.conf`（`setup_i2c.sh` が生成）:
 
 ```
 device.name = "PN532 I2C"
 device.connstring = "pn532_i2c:/dev/i2c-1"
 ```
 
-`sudo raspi-config` で I2C を有効化し、`i2cdetect -y 1` で `0x24` が見えれば配線OK。
-まずは UART で Step 1 を通し、必要になったら I2C を検討するのがおすすめ。
+### クロックストレッチで読めない時
+
+`i2cdetect` では見えるのに `identify.sh` が失敗／不安定な場合、クロックストレッチが原因のことが多い。
+
+- まず速度を下げる: config.txt の `dtparam=i2c_arm_baudrate=100000` を `50000` や `32000` へ。
+- それでも不安定なら**ソフト I2C**（GPIO ビットバング。クロックストレッチを正しく扱える）に切替:
+  config.txt に `dtoverlay=i2c-gpio,bus=3,i2c_gpio_sda=23,i2c_gpio_scl=24` を追加し、配線を
+  GPIO23(pin16)=SDA / GPIO24(pin18)=SCL に変更、`libnfc.conf` を `pn532_i2c:/dev/i2c-3` にする。

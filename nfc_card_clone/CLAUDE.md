@@ -21,15 +21,20 @@ caveats; keep those caveats intact in any edits.
 ## Layout / tooling
 
 - No build system. Shell scripts are run **on the Raspberry Pi**, not in CI or the cloud container.
-- `scripts/setup.sh`  — installs `libnfc-bin`/`libnfc-examples`, configures the Pi UART for a
-  PN532 in HSU mode, writes `/etc/nfc/libnfc.conf`. Requires a reboot.
+- `scripts/setup.sh`  — UART path: installs `libnfc-bin`/`libnfc-examples`, configures the Pi UART
+  for a PN532 in HSU mode, writes `/etc/nfc/libnfc.conf`. Requires a reboot.
+- `scripts/setup_i2c.sh` — I2C path: builds libnfc from source with the `pn532_i2c` driver (the
+  distro package lacks it), enables the I2C bus at a reduced baudrate (PN532 clock stretching),
+  writes the I2C `/etc/nfc/libnfc.conf`. Requires a reboot.
 - `scripts/identify.sh` — Step 1: runs `nfc-scan-device` / `nfc-list` and interprets the SAK.
-- `docs/01_hardware.md` — wiring (UART default; I2C alternative).
+  **Transport-agnostic** — it only reads `/etc/nfc/libnfc.conf`, so it works unchanged for UART or I2C.
+- `docs/01_hardware.md` — wiring for both UART and I2C (each with a Mermaid pin diagram).
 - `docs/02_card_types.md` — SAK → card type → next step.
 
-Default transport is **UART (HSU)** because the distro `libnfc` package ships with the UART driver
-but typically *not* the I2C/SPI drivers (those need a source rebuild). Prefer UART unless the user
-explicitly wants I2C.
+Two transports are supported. **UART (HSU)** is the lighter path: the distro `libnfc` package ships
+the UART driver, no rebuild. **I2C** needs a libnfc source rebuild (distro package omits the I2C/SPI
+drivers) and a lowered bus speed because the Pi's hardware I2C mishandles the PN532's clock
+stretching; for the heavy mfoc step (Step 2), UART tends to be more reliable.
 
 ## Progress
 

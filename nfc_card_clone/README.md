@@ -51,10 +51,14 @@
 配線の詳細は [`docs/01_hardware.md`](./docs/01_hardware.md)、
 読み取り結果の読み方は [`docs/02_card_types.md`](./docs/02_card_types.md) を参照。
 
-1. PN532 の DIP スイッチを **HSU (UART)** に設定し、Pi と配線する
-2. Pi 上で `scripts/setup.sh` を実行（libnfc 導入 ＆ UART 有効化）→ **再起動**
-3. `scripts/identify.sh` を実行し、カードをかざす
+1. PN532 の DIP スイッチを接続方式（**HSU(UART)** 推奨 / **I2C** も可）に設定し、Pi と配線する
+2. Pi 上でセットアップを実行 → **再起動**
+   - UART: `scripts/setup.sh`（apt の libnfc でOK・軽い）
+   - I2C: `scripts/setup_i2c.sh`（libnfc 再ビルドが必要・2本配線）
+3. `scripts/identify.sh` を実行し、カードをかざす（UART/I2C 共通）
 4. 出力された SAK から種別を判定 → Step 2 以降の方針を決める
+
+> UART と I2C の違い・クロックストレッチ対処は `docs/01_hardware.md` を参照。
 
 > このリポジトリは Pi 側で動かすスクリプト・ドキュメント一式です。クラウド環境では
 > ハードがないため実行確認はできません。実機（Pi Zero WH）上で実行してください。
