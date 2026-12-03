@@ -6,7 +6,7 @@
 ## コンテキスト
 
 このプロジェクトは単なる読取ではなく、MIFARE Classic のキー解析（Step 2）と
-マジックカードへのクローン書込（Step 3）まで行う。これらを一貫して扱えるツール基盤が必要。
+エミュレーションによる提示（Step 3、→ ADR 0004）まで行う。これらを一貫して扱えるツール基盤が必要。
 
 ## 決定
 
@@ -14,14 +14,15 @@
 
 - `nfc-list` / `nfc-scan-device` … カード識別（Step 1）
 - `mfoc` / `mfcuk` … MIFARE Classic のキー解析（Step 2）
-- `nfc-mfclassic` … ダンプ読取 / マジックカードへの書込（Step 2-3）
+- `nfc-mfclassic` … 全セクタのダンプ読取（Step 2）
+- `nfc-emulate-uid` 等 … UID エミュレーションでリーダに提示（Step 3、→ ADR 0004）
 
 ## 検討した代替案
 
 | 案 | 評価 |
 | --- | --- |
 | **libnfc 系**（採用） | クラック（mfoc/mfcuk）と書込（nfc-mfclassic）まで揃う。情報も豊富。 |
-| nfcpy (Python) | 読取・NDEF 中心。Classic のキー解析や magic card 書込のエコシステムが弱い。 |
+| nfcpy (Python) | 読取・NDEF 中心。Classic のキー解析や低レベル操作のエコシステムが弱い。 |
 | Adafruit CircuitPython PN532 / py532lib | API は手軽だが同様にクラック系ツールがなく、Step 2-3 を自前実装する羽目になる。 |
 
 ## 影響

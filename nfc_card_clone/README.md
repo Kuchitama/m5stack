@@ -13,7 +13,7 @@
 
 - **Raspberry Pi Zero WH v1**（まずはこれで検証）
 - **PN532 NFC RFID モジュール**（13.56MHz / HSU・I2C・SPI 切替式の V3 基板を想定）
-- （Step 3 で必要）UID 変更可能な「マジックカード」(MIFARE Classic Gen1a / Gen2)
+- Step 3 は PN532 エミュレーションで行うため、追加の物理カードは不要（→ [ADR 0004](./docs/adr/0004-clone-via-pn532-emulation.md)）
 
 ### 重要: PN532 は 13.56MHz 専用
 
@@ -32,7 +32,7 @@
 - [x] **Step 0**: プロジェクト作成・方針決定
 - [ ] **Step 1: カード識別** … PN532 を Pi に接続し、UID と種別（SAK/ATQA）を読む ← **いまここ**
 - [ ] **Step 2: ダンプ** … MIFARE Classic ならキー解析（mfoc/mfcuk）して全セクタ読取
-- [ ] **Step 3: クローン** … マジックカード (Gen1a/Gen2) へ UID 込みで書込
+- [ ] **Step 3: 提示（エミュレーション）** … PN532 のカードエミュレーションで同じカードとして振る舞う（まず UID ベース）。→ [ADR 0004](./docs/adr/0004-clone-via-pn532-emulation.md)
 - [ ] **Step 4: 動作確認** … 実際のリーダで解錠できるか検証
 - [ ] **Step 5: 携帯運用** … 常用に向けた構成の検討
 
@@ -40,8 +40,8 @@
 
 | カード | クローン見込み | 補足 |
 | --- | --- | --- |
-| MIFARE Classic 1K/4K | 高い | キー解析＋マジックカードで複製可能なことが多い |
-| MIFARE Ultralight / NTAG | 条件付き | UID 認証なら要マジックカード |
+| MIFARE Classic 1K/4K | 条件付き | リーダが UID 判定ならエミュレーションで可。CRYPTO1 鍵認証まで行う場合は要検証（[ADR 0004](./docs/adr/0004-clone-via-pn532-emulation.md)） |
+| MIFARE Ultralight / NTAG | 条件付き | UID ベース判定なら UID エミュレーションで対応 |
 | MIFARE DESFire (EV1/EV2) | **実質不可** | 相互認証（AES/3DES）で複製耐性あり |
 | FeliCa | 困難 | 読取は可だが複製は別難易度 |
 | 125kHz (HID/EM) | PN532 では不可 | ハード変更が必要 |

@@ -9,7 +9,7 @@
 | [0001](./0001-hardware-platform.md) | ハードウェア: Raspberry Pi Zero WH + PN532 で始める | Accepted |
 | [0002](./0002-nfc-toolchain-libnfc.md) | NFC ツールチェーンに libnfc を採用 | Accepted |
 | [0003](./0003-pn532-transport-uart.md) | PN532 の接続方式に UART (HSU) を採用 | Accepted |
-| [0004](./0004-clone-via-magic-card.md) | クローンはマジックカードへの書込で行う | Proposed |
+| [0004](./0004-clone-via-pn532-emulation.md) | 「同じカードとして振る舞う」は PN532 エミュレーションで実現する | Accepted |
 
 > ステータス: Proposed（提案中・未検証）/ Accepted（採用）/ Superseded（別 ADR で置換）。
 > 決定を覆す場合は既存 ADR を書き換えず、新しい ADR を追加して旧 ADR を Superseded にする。

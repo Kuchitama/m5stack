@@ -14,9 +14,13 @@ caveats; keep those caveats intact in any edits.
 
 - PN532 is **13.56 MHz only**. 125 kHz access cards (HID Prox, EM4100) cannot be read at all —
   do not propose code paths that pretend otherwise; the correct response is "different hardware".
-- Clonability depends on card type (SAK): MIFARE Classic (SAK `08`/`18`) is usually clonable via
-  key recovery (mfoc/mfcuk) + a Gen1a/Gen2 magic card; **DESFire (SAK `20`) is not clonable** —
-  do not present a DESFire clone as achievable.
+- Clonability depends on card type (SAK): MIFARE Classic (SAK `08`/`18`) is usually recoverable via
+  key cracking (mfoc/mfcuk); **DESFire (SAK `20`) is not clonable** — do not present a DESFire clone
+  as achievable.
+- Step 3 "behave as the same card" is done by **PN532 emulation** (`nfc-emulate-uid`), not by writing
+  a magic card — see `docs/adr/0004-clone-via-pn532-emulation.md`. Emulation reproduces UID-based auth;
+  it cannot fully emulate MIFARE Classic CRYPTO1 sector auth (PN532 CRYPTO1 is initiator-side only), so
+  whether the office reader checks UID-only vs sector keys is the open question that gates feasibility.
 
 ## Layout / tooling
 

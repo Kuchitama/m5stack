@@ -16,7 +16,7 @@ ISO/IEC 14443A (106 kbps) target:
 
 | SAK | 方式 | クローン見込み | 次のステップ |
 | --- | --- | --- | --- |
-| `00` | MIFARE Ultralight / NTAG | 条件付き | UID 固定なら容易、UID 認証なら要マジックカード |
+| `00` | MIFARE Ultralight / NTAG | 条件付き | UID ベースの判定なら UID エミュレーションで対応可 |
 | `08` | MIFARE Classic 1K | **高い** | → Step 2（mfoc でキー解析） |
 | `09` | MIFARE Mini | 高い | → Step 2 |
 | `18` | MIFARE Classic 4K | **高い** | → Step 2 |
@@ -37,8 +37,9 @@ ISO/IEC 14443A (106 kbps) target:
 
 ## 判定後の分岐
 
-- **MIFARE Classic（SAK 08 / 18）** → Step 2 へ。mfoc / mfcuk でキーを解析し全セクタをダンプ、
-  Step 3 で Gen1a/Gen2 マジックカードへ書き込む（UID も複製）。
+- **MIFARE Classic（SAK 08 / 18）** → Step 2 へ。mfoc / mfcuk でキーを解析し全セクタをダンプ。
+  Step 3 では PN532 エミュレーションでリーダに提示する（まず UID ベース。リーダが鍵認証まで行うかは
+  要確認。詳細は [ADR 0004](./adr/0004-clone-via-pn532-emulation.md)）。
 - **DESFire（SAK 20）** → クローン不可。実験としては「複製耐性を確認」という結論で区切る。
 - **Ultralight / NTAG（SAK 00）** → データ構造を確認し、UID 認証の有無で可否が変わる。
 - **125kHz / 無反応** → PN532 非対応。別アプローチを検討。
