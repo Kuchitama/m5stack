@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="918" viewBox="0 0 860 918" font-family="Helvetica,Arial,sans-serif">
+<rect x="0" y="0" width="860" height="918" fill="#ffffff"/>
+<text x="430.0" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#1a1a1a">Raspberry Pi 40-pin GPIO ヘッダ (Pi Zero WH)</text>
+<text x="430.0" y="66" text-anchor="middle" font-size="15" fill="#555">PN532 UART 配線 — 緑枠が今回使うピン</text>
+<text x="430.0" y="92" text-anchor="middle" font-size="13" fill="#888">pin1 = 基板の四角パッド側 / pin8・pin10 は隣同士（ループバックA はこの2本を直結）</text>
+<rect x="306" y="120" width="132" height="684" rx="8" fill="#f2f2f2" stroke="#cccccc"/>
+<rect x="312" y="128" width="52" height="26" rx="5" fill="#ffe0b2" stroke="#00897b" stroke-width="3.5"/>
+<text x="338.0" y="142.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#7a4f00">1</text>
+<text x="300" y="142.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="700" fill="#333">3V3</text>
+<rect x="380" y="128" width="52" height="26" rx="5" fill="#ffcdd2" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="142.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#7a0000">2</text>
+<text x="444" y="142.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">5V</text>
+<rect x="312" y="162" width="52" height="26" rx="5" fill="#e1d5f0" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="176.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#3d2a5c">3</text>
+<text x="300" y="176.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO2 (SDA1)</text>
+<rect x="380" y="162" width="52" height="26" rx="5" fill="#ffcdd2" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="176.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#7a0000">4</text>
+<text x="444" y="176.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">5V</text>
+<rect x="312" y="196" width="52" height="26" rx="5" fill="#e1d5f0" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="210.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#3d2a5c">5</text>
+<text x="300" y="210.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO3 (SCL1)</text>
+<rect x="380" y="196" width="52" height="26" rx="5" fill="#546e7a" stroke="#00897b" stroke-width="3.5"/>
+<text x="406.0" y="210.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#ffffff">6</text>
+<text x="444" y="210.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="700" fill="#333">GND</text>
+<rect x="312" y="230" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="244.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">7</text>
+<text x="300" y="244.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO4</text>
+<rect x="380" y="230" width="52" height="26" rx="5" fill="#e3eef5" stroke="#00897b" stroke-width="3.5"/>
+<text x="406.0" y="244.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">8</text>
+<text x="444" y="244.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="700" fill="#333">GPIO14 (TXD)</text>
+<rect x="312" y="264" width="52" height="26" rx="5" fill="#546e7a" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="278.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#ffffff">9</text>
+<text x="300" y="278.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GND</text>
+<rect x="380" y="264" width="52" height="26" rx="5" fill="#e3eef5" stroke="#00897b" stroke-width="3.5"/>
+<text x="406.0" y="278.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">10</text>
+<text x="444" y="278.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="700" fill="#333">GPIO15 (RXD)</text>
+<rect x="312" y="298" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="312.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">11</text>
+<text x="300" y="312.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO17</text>
+<rect x="380" y="298" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="312.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">12</text>
+<text x="444" y="312.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO18</text>
+<rect x="312" y="332" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="346.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">13</text>
+<text x="300" y="346.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO27</text>
+<rect x="380" y="332" width="52" height="26" rx="5" fill="#546e7a" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="346.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#ffffff">14</text>
+<text x="444" y="346.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GND</text>
+<rect x="312" y="366" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="380.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">15</text>
+<text x="300" y="380.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO22</text>
+<rect x="380" y="366" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="380.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">16</text>
+<text x="444" y="380.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO23</text>
+<rect x="312" y="400" width="52" height="26" rx="5" fill="#ffe0b2" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="414.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#7a4f00">17</text>
+<text x="300" y="414.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">3V3</text>
+<rect x="380" y="400" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="414.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">18</text>
+<text x="444" y="414.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO24</text>
+<rect x="312" y="434" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="448.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">19</text>
+<text x="300" y="448.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO10 (MOSI)</text>
+<rect x="380" y="434" width="52" height="26" rx="5" fill="#546e7a" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="448.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#ffffff">20</text>
+<text x="444" y="448.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GND</text>
+<rect x="312" y="468" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="482.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">21</text>
+<text x="300" y="482.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO9 (MISO)</text>
+<rect x="380" y="468" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="482.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">22</text>
+<text x="444" y="482.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO25</text>
+<rect x="312" y="502" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="516.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">23</text>
+<text x="300" y="516.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO11 (SCLK)</text>
+<rect x="380" y="502" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="516.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">24</text>
+<text x="444" y="516.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO8 (CE0)</text>
+<rect x="312" y="536" width="52" height="26" rx="5" fill="#546e7a" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="550.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#ffffff">25</text>
+<text x="300" y="550.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GND</text>
+<rect x="380" y="536" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="550.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">26</text>
+<text x="444" y="550.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO7 (CE1)</text>
+<rect x="312" y="570" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="584.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">27</text>
+<text x="300" y="584.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO0 (ID_SD)</text>
+<rect x="380" y="570" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="584.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">28</text>
+<text x="444" y="584.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO1 (ID_SC)</text>
+<rect x="312" y="604" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="618.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">29</text>
+<text x="300" y="618.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO5</text>
+<rect x="380" y="604" width="52" height="26" rx="5" fill="#546e7a" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="618.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#ffffff">30</text>
+<text x="444" y="618.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GND</text>
+<rect x="312" y="638" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="652.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">31</text>
+<text x="300" y="652.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO6</text>
+<rect x="380" y="638" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="652.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">32</text>
+<text x="444" y="652.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO12</text>
+<rect x="312" y="672" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="686.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">33</text>
+<text x="300" y="686.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO13</text>
+<rect x="380" y="672" width="52" height="26" rx="5" fill="#546e7a" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="686.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#ffffff">34</text>
+<text x="444" y="686.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GND</text>
+<rect x="312" y="706" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="720.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">35</text>
+<text x="300" y="720.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO19</text>
+<rect x="380" y="706" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="720.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">36</text>
+<text x="444" y="720.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO16</text>
+<rect x="312" y="740" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="754.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">37</text>
+<text x="300" y="754.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO26</text>
+<rect x="380" y="740" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="754.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">38</text>
+<text x="444" y="754.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO20</text>
+<rect x="312" y="774" width="52" height="26" rx="5" fill="#546e7a" stroke="#b7c4cc" stroke-width="1"/>
+<text x="338.0" y="788.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#ffffff">39</text>
+<text x="300" y="788.0" text-anchor="end" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GND</text>
+<rect x="380" y="774" width="52" height="26" rx="5" fill="#e3eef5" stroke="#b7c4cc" stroke-width="1"/>
+<text x="406.0" y="788.0" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#143b4a">40</text>
+<text x="444" y="788.0" text-anchor="start" dominant-baseline="middle" font-size="13" font-weight="400" fill="#333">GPIO21</text>
+<line x1="170" y1="141.0" x2="192" y2="141.0" stroke="#00897b" stroke-width="1.5" stroke-dasharray="3,2"/>
+<rect x="20" y="128.0" width="150" height="26" rx="6" fill="#00897b"/>
+<text x="95.0" y="142.0" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-weight="700" fill="#ffffff">PN532 VCC (3.3V)</text>
+<line x1="550" y1="209.0" x2="562" y2="209.0" stroke="#00897b" stroke-width="1.5" stroke-dasharray="3,2"/>
+<rect x="562" y="196.0" width="190" height="26" rx="6" fill="#00897b"/>
+<text x="657.0" y="210.0" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-weight="700" fill="#ffffff">PN532 GND</text>
+<line x1="550" y1="243.0" x2="562" y2="243.0" stroke="#00897b" stroke-width="1.5" stroke-dasharray="3,2"/>
+<rect x="562" y="230.0" width="190" height="26" rx="6" fill="#00897b"/>
+<text x="657.0" y="244.0" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-weight="700" fill="#ffffff">Pi TXD → PN532 RXD</text>
+<line x1="550" y1="277.0" x2="562" y2="277.0" stroke="#00897b" stroke-width="1.5" stroke-dasharray="3,2"/>
+<rect x="562" y="264.0" width="190" height="26" rx="6" fill="#00897b"/>
+<text x="657.0" y="278.0" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-weight="700" fill="#ffffff">Pi RXD ← PN532 TXD</text>
+<path d="M 438 243.0 H 492 V 277.0 H 438" fill="none" stroke="#c62828" stroke-width="2"/>
+<text x="498" y="261.0" dominant-baseline="middle" font-size="11.5" font-weight="700" fill="#c62828">ループバックA</text>
+<text x="30" y="826" font-size="13" font-weight="700" fill="#333">凡例:</text>
+<rect x="30" y="836" width="22" height="16" rx="3" fill="#ffe0b2" stroke="#b7c4cc"/>
+<text x="58" y="844" dominant-baseline="middle" font-size="12.5" fill="#333">3.3V</text>
+<rect x="113" y="836" width="22" height="16" rx="3" fill="#ffcdd2" stroke="#b7c4cc"/>
+<text x="141" y="844" dominant-baseline="middle" font-size="12.5" fill="#333">5V</text>
+<rect x="182" y="836" width="22" height="16" rx="3" fill="#546e7a" stroke="#b7c4cc"/>
+<text x="210" y="844" dominant-baseline="middle" font-size="12.5" fill="#333">GND</text>
+<rect x="258" y="836" width="22" height="16" rx="3" fill="#e3eef5" stroke="#b7c4cc"/>
+<text x="286" y="844" dominant-baseline="middle" font-size="12.5" fill="#333">GPIO</text>
+<rect x="341" y="836" width="22" height="16" rx="3" fill="#e1d5f0" stroke="#b7c4cc"/>
+<text x="369" y="844" dominant-baseline="middle" font-size="12.5" fill="#333">I2C(SDA/SCL)</text>
+<rect x="480" y="836" width="22" height="16" rx="3" fill="#ffffff" stroke="#00897b" stroke-width="3"/>
+<text x="508" y="844" dominant-baseline="middle" font-size="12.5" font-weight="700" fill="#333">今回使うピン</text>
+</svg>

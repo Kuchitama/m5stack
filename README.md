@@ -11,3 +11,4 @@ M5Stack などを使った IoT 関係の実験用リポジトリです。
 | ディレクトリ | 概要 |
 | --- | --- |
 | [display_namecard](./display_namecard) | M5Stack の LCD に名刺を表示する Arduino スケッチ |
+| [nfc_card_clone](./nfc_card_clone) | PN532 + Raspberry Pi でオフィスのセキュリティカードを読取・クローンする実験 |

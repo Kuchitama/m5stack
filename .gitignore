@@ -1,0 +1,3 @@
+# Local git worktrees created during a session (e.g. the relay-study worktree).
+# These are separate linked worktrees, not content to track in the main branch.
+.claude/worktrees/
