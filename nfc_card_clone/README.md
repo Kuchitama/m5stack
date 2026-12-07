@@ -30,11 +30,14 @@
 ## ロードマップ
 
 - [x] **Step 0**: プロジェクト作成・方針決定
-- [ ] **Step 1: カード識別** … PN532 を Pi に接続し、UID と種別（SAK/ATQA）を読む ← **いまここ**
-- [ ] **Step 2: ダンプ** … MIFARE Classic ならキー解析（mfoc/mfcuk）して全セクタ読取
-- [ ] **Step 3: 提示（エミュレーション）** … PN532 のカードエミュレーションで同じカードとして振る舞う（まず UID ベース）。→ [ADR 0004](./docs/adr/0004-clone-via-pn532-emulation.md)
-- [ ] **Step 4: 動作確認** … 実際のリーダで解錠できるか検証
-- [ ] **Step 5: 携帯運用** … 常用に向けた構成の検討
+- [x] **Step 1: カード識別** … 対象は **FeliCa**（System Code `0x8034` = 自社システム独自コード）と判明 → [ADR 0005](./docs/adr/0005-target-card-is-felica.md)
+- [ ] **Step 2: FeliCa 調査** … nfcpy で system/service を列挙し、IDm のみか暗号サービス有りかを把握（`felica_probe.py`）← **いまここ**
+- [ ] **Step 3: IDm エミュレーション** … PN532 を FeliCa ターゲットにし IDm を提示、実リーダで解錠可否を検証（`felica_emulate.py`）
+- [ ] **Step 4: 判定** … 解錠できれば成立 / できなければ複製耐性ありで打ち止め
+- [ ] **Step 5: 携帯運用** … 成立時のみ、常用に向けた構成の検討
+
+> 詳細は [`docs/03_felica.md`](./docs/03_felica.md)。FeliCa は IDm を書き換える物理クローンが不可で、
+> 唯一の道が IDm エミュレーション。成否は「リーダが IDm だけ見るか / 暗号サービスまで読むか」で決まる。
 
 ### カード種別ごとの見込み
 

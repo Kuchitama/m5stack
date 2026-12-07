@@ -1,0 +1,7 @@
+# Captured card data (IDm/PMm/SystemCode) — sensitive, never commit.
+.card.local
+*.local
+
+# Python bytecode
+__pycache__/
+*.pyc

@@ -17,6 +17,10 @@
 - `nfc-mfclassic` … 全セクタのダンプ読取（Step 2）
 - `nfc-emulate-uid` 等 … UID エミュレーションでリーダに提示（Step 3、→ ADR 0004）
 
+補足（FeliCa 判明後）: 対象カードは FeliCa だった（→ ADR 0005）。FeliCa の調査・Type3 エミュレーションは
+libnfc では弱いため、この経路では **nfcpy** を併用する（`felica_probe.py` / `felica_emulate.py`）。
+識別（`identify.sh`）までは引き続き libnfc を使う。
+
 ## 検討した代替案
 
 | 案 | 評価 |

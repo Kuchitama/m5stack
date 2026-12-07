@@ -10,6 +10,7 @@
 | [0002](./0002-nfc-toolchain-libnfc.md) | NFC ツールチェーンに libnfc を採用 | Accepted |
 | [0003](./0003-pn532-transport-uart.md) | PN532 の接続方式に UART (HSU) を採用 | Accepted |
 | [0004](./0004-clone-via-pn532-emulation.md) | 「同じカードとして振る舞う」は PN532 エミュレーションで実現する | Accepted |
+| [0005](./0005-target-card-is-felica.md) | 対象カードは FeliCa — IDm エミュレーションで可否を検証する | Accepted / 検証中 |
 
 > ステータス: Proposed（提案中・未検証）/ Accepted（採用）/ Superseded（別 ADR で置換）。
 > 決定を覆す場合は既存 ADR を書き換えず、新しい ADR を追加して旧 ADR を Superseded にする。
