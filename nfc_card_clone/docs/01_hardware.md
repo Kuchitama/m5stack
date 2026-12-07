@@ -55,6 +55,15 @@ graph LR
   class G,P6 gnd;
 ```
 
+### ピン配置図
+
+緑枠が UART 配線で使う4ピン。`pin1` は基板の四角パッド側が目印。`pin8`・`pin10` は隣同士で、
+ループバックA（下記トラブルシュート）はこの2本を直結する。
+
+![Raspberry Pi Zero WH ピン配置（PN532 UART 配線）](./images/pi_pinout.png)
+
+> 図は `docs/images/gen_pinout.py` で再生成できる（SVG は `docs/images/pi_pinout.svg`）。
+
 ## 3. Pi 側の UART を空ける
 
 `scripts/setup.sh` が以下を自動で行う:
